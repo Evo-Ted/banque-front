@@ -1,0 +1,27 @@
+.account-filter {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0 1rem 1rem 0;
+  color: #5d6777;
+  font-size: 0.9rem;
+}
+
+.account-filter p {
+  margin: 0;
+}
+
+.account-filter input,
+.account-filter select {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #c8c8c8;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #17243a;
+  font: inherit;
+}
+
+.account-filter input {
+  min-width: min(22rem, 80vw);
+}

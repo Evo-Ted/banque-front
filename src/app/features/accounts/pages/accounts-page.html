@@ -1,0 +1,61 @@
+<main>
+  <div class="accounts-page-heading">
+    <h1>{{ locale.settings().texts.bankCounter }}</h1>
+    <button
+      type="button"
+      class="amount-visibility-toggle"
+      [attr.aria-label]="
+        amountsHidden()
+          ? locale.settings().texts.showAmounts
+          : locale.settings().texts.hideAmounts
+      "
+      (click)="toggleAmountsVisibility()"
+    >
+      {{
+        amountsHidden()
+          ? locale.settings().texts.showAmounts
+          : locale.settings().texts.hideAmounts
+      }}
+    </button>
+  </div>
+    <p>{{ locale.settings().texts.allBankAccounts }}</p>
+  @if (locale.language() !== 'fr') {
+    <p class="exchange-rate-note">{{ locale.settings().texts.exchangeRateNote }}</p>
+  }
+
+  @if (accounts.isLoading()) {
+    <p role="status">{{ locale.settings().texts.loading }}</p>
+  } @else if (accounts.error()) {
+    <p role="alert">{{ locale.settings().texts.serverUnavailable }}</p>
+  } @else if (accounts.hasValue()) {
+    @if (accounts.value().items.length === 0) {
+      <p>{{ locale.settings().texts.noAccounts }}</p>
+    } @else {
+      <app-accounts-search (searchChange)="searchTerm.set($event)" />
+      <app-accounts-sort (sortChange)="sortOption.set($event)"/>
+      <app-accounts-summary [accounts]="displayedAccounts()" [amountsHidden]="amountsHidden()"/>
+      @if (displayedAccounts().length === 0) {
+        <p role="status">
+          {{
+            locale.settings().texts.noMatchingAccounts.replace(
+              '{query}',
+              searchTerm().trim()
+            )
+          }}
+        </p>
+      } @else {
+      <section
+        class="accounts-grid"
+        [attr.aria-label]="locale.settings().texts.accountsTitle"
+      >
+        @for (account of displayedAccounts(); track account.id) {
+          <app-accounts-card
+            [account]="account"
+            [amountsHidden]="amountsHidden()"
+          />
+        }
+      </section>
+      }
+    }
+  }
+</main>

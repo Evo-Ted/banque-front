@@ -1,0 +1,12 @@
+<label class="account-filter">
+    <p>{{ locale.settings().texts.sortBy }}</p>
+    <select [value]="sortOption()" (change)="updateSortOption($event)">
+        <option value="holder">{{ locale.settings().texts.accountHolder }}</option>
+        <option value="balance-desc">
+        {{ locale.settings().texts.balanceDescending }}
+        </option>
+        <option value="balance-asc">
+        {{ locale.settings().texts.balanceAscending }}
+        </option>
+    </select>
+</label>

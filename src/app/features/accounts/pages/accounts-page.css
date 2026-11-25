@@ -1,0 +1,90 @@
+:host {
+  display: block;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem);
+}
+
+main {
+  max-width: 90rem;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0;
+  color: #17243a;
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.accounts-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0;
+}
+
+.accounts-page-heading + p {
+  margin: 0.25rem 0 1.25rem;
+  color: #5d6777;
+  font-size: 0.95rem;
+}
+
+.exchange-rate-note {
+  margin: -0.75rem 0 1.25rem;
+  color: #7a8495;
+  font-size: 0.8rem;
+}
+
+.amount-visibility-toggle {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #c8c8c8;
+  border-radius: 0.4rem;
+  color: #000000;
+  background: #ffffff;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.amount-visibility-toggle:hover {
+  background: #abadaf;
+}
+
+.amount-visibility-toggle:focus-visible {
+  outline: 3px solid #b0b2b6;
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .accounts-page-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 1150px) {
+  .accounts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .accounts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .accounts-grid {
+    grid-template-columns: 1fr;
+  }
+}

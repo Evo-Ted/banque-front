@@ -1,0 +1,12 @@
+.account-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  color: #5d6777;
+}
+
+.account-summary strong {
+  color: #17243a;
+}

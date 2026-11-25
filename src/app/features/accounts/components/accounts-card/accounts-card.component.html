@@ -1,0 +1,28 @@
+<article
+    class="account-card"
+    [class.account-card--overdrawn]="isOverdrawn(account())"
+>
+    <h2>{{ getAccountHolderName(account()) }}</h2>
+    <p class="account-iban">{{ formatIban(account().iban) }}</p>
+    <p class="account-balance">
+        @if (amountsHidden()) {
+        <span [attr.aria-label]="locale.settings().texts.amountHidden">****** {{ locale.settings().currencyCode }}</span>
+        } @else {
+        {{
+            convertFromEuro(
+            account().balance,
+            locale.settings().exchangeRateFromEur
+            )
+            | currency
+                : locale.settings().currencyCode
+                : 'symbol'
+                : locale.settings().currencyDigits
+                : locale.settings().locale
+        }}
+        }
+    </p>
+
+    @if (isOverdrawn(account())) {
+        <p class="account-status">{{ locale.settings().texts.overdrawn }}</p>
+    }
+</article>
