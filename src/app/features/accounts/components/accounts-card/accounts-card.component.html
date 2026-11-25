@@ -1,25 +1,20 @@
 <article
     class="account-card"
     [class.account-card--overdrawn]="isOverdrawn(account())"
+    [class.account-card--selected]="isSelected()"
+    role="button"
+    tabindex="0"
+    [attr.aria-expanded]="isSelected()"
+    (click)="selectAccount()"
+    (keydown)="onCardKeydown($event)"
 >
     <h2>{{ getAccountHolderName(account()) }}</h2>
-    <p class="account-iban">{{ formatIban(account().iban) }}</p>
+    <p class="account-iban">{{ account().iban | iban }}</p>
     <p class="account-balance">
-        @if (amountsHidden()) {
-        <span [attr.aria-label]="locale.settings().texts.amountHidden">****** {{ locale.settings().currencyCode }}</span>
-        } @else {
-        {{
-            convertFromEuro(
-            account().balance,
-            locale.settings().exchangeRateFromEur
-            )
-            | currency
-                : locale.settings().currencyCode
-                : 'symbol'
-                : locale.settings().currencyDigits
-                : locale.settings().locale
-        }}
-        }
+        <app-amounts-hidden
+            [amount]="account().balance"
+            [isHidden]="amountsHidden()"
+        />
     </p>
 
     @if (isOverdrawn(account())) {

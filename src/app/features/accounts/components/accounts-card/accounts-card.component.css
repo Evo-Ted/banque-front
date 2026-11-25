@@ -12,6 +12,18 @@
   border-radius: 0.7rem;
   background: #fff;
   box-shadow: 0 2px 8px rgb(23 36 58 / 5%);
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.account-card:focus-visible {
+  outline: 3px solid #f4c542;
+  outline-offset: 3px;
+}
+
+.account-card--selected {
+  border-color: #0b295b;
+  box-shadow: 0 0 0 2px rgb(11 41 91 / 12%);
 }
 
 .account-card--overdrawn {

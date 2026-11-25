@@ -1,0 +1,226 @@
+:host {
+  display: block;
+}
+
+.account-operations {
+  overflow: hidden;
+  border: 1px solid #e0e4eb;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(23 36 58 / 5%);
+}
+
+.account-header {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e9edf3;
+}
+
+.account-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.operations-close {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  margin: -0.35rem -0.35rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #667085;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.operations-close svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.operations-close:hover {
+  color: #17243a;
+  background: #f0f3f8;
+}
+
+.operations-close:focus-visible {
+  outline: 3px solid #f4c542;
+  outline-offset: 2px;
+}
+
+.account-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.account-metric {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 4.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0.85rem;
+  border: 1px solid #e0e4eb;
+  border-radius: 0.6rem;
+  background: #f8f9fb;
+}
+
+.account-metric--balance {
+  background: #f1f5fb;
+}
+
+.account-metric--available {
+  border-color: #cfe7d7;
+  background: #f1f8f3;
+}
+
+.account-identity {
+  min-width: 0;
+}
+
+.account-identity h2 {
+  overflow: hidden;
+  margin: 0 0 0.4rem;
+  color: #17243a;
+  font-size: 1.1rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-iban {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #7a8495;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-metric__label {
+  color: #7a8495;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.account-metric__value {
+  min-width: 0;
+  margin-top: auto;
+  color: #17243a;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-operations--overdrawn .account-metric--balance .account-metric__value {
+  color: #b42318;
+}
+
+.operations-section {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.operations-section h3 {
+  margin: 0 0 0.75rem;
+  color: #17243a;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.operations-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.operation-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid #edf0f4;
+}
+
+.operation-details {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.operation-kind {
+  color: #344054;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.operation-kind--credit,
+.operation-amount--credit {
+  color: #16803c;
+}
+
+.operation-kind--debit,
+.operation-amount--debit {
+  color: #b42318;
+}
+
+.operation-details time {
+  color: #7a8495;
+  font-size: 0.8rem;
+}
+
+.operation-amount {
+  flex: 0 0 auto;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.operations-message {
+  margin: 0;
+  padding: 1rem 0;
+  border-top: 1px solid #edf0f4;
+  color: #5d6777;
+  font-size: 0.9rem;
+}
+
+.operations-message--error {
+  color: #b42318;
+}
+
+@media (max-width: 520px) {
+  .account-header {
+    padding: 1rem;
+  }
+
+  .account-summary-cards {
+    gap: 0.5rem;
+  }
+
+  .account-metric {
+    padding: 0.65rem 0.5rem;
+  }
+
+  .account-metric__label {
+    font-size: 0.7rem;
+  }
+
+  .account-metric__value {
+    font-size: 0.85rem;
+  }
+
+  .operations-section {
+    padding: 1rem;
+  }
+
+  .operation-row {
+    align-items: flex-start;
+  }
+}

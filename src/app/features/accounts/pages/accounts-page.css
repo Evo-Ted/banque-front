@@ -22,6 +22,26 @@ h1 {
   gap: 0.9rem;
 }
 
+.accounts-layout--with-operations {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(18rem, 3fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.accounts-layout--with-operations .accounts-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+}
+
+.operations-panel {
+  min-width: 0;
+}
+
+.operations-dialog {
+  min-width: 0;
+}
+
 .accounts-page-heading {
   display: flex;
   align-items: center;
@@ -42,38 +62,41 @@ h1 {
   font-size: 0.8rem;
 }
 
-.amount-visibility-toggle {
-  display: inline-flex;
-  min-height: 2.5rem;
-  align-items: center;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid #c8c8c8;
-  border-radius: 0.4rem;
-  color: #000000;
-  background: #ffffff;
-  font: inherit;
-  cursor: pointer;
-  transition: background-color 160ms ease;
-}
-
-.amount-visibility-toggle:hover {
-  background: #abadaf;
-}
-
-.amount-visibility-toggle:focus-visible {
-  outline: 3px solid #b0b2b6;
-  outline-offset: 3px;
-}
-
 @media (max-width: 520px) {
   .accounts-page-heading {
     align-items: flex-start;
+  }
+
+  .operations-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgb(15 23 42 / 62%);
+  }
+
+  .operations-dialog {
+    width: min(100%, 36rem);
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 0.75rem;
+    box-shadow: 0 16px 48px rgb(0 0 0 / 28%);
   }
 }
 
 @media (max-width: 1150px) {
   .accounts-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1050px) {
+  .accounts-layout--with-operations {
+    grid-template-columns: 1fr;
   }
 }
 

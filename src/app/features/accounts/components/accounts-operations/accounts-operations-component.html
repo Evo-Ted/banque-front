@@ -1,0 +1,105 @@
+<article
+    class="account-operations"
+    [class.account-operations--overdrawn]="isOverdrawn(account())"
+>
+    <header class="account-header">
+        <div class="account-header-top">
+            <div class="account-identity">
+                <h2>{{ getAccountHolderName(account()) }}</h2>
+                <p class="account-iban">{{ account().iban | iban }}</p>
+            </div>
+            <button
+                type="button"
+                class="operations-close"
+                [attr.aria-label]="locale.settings().texts.closeOperations"
+                [title]="locale.settings().texts.closeOperations"
+                (click)="closeOperations.emit()"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                >
+                    <path d="m18 6-12 12M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="account-summary-cards">
+            <div class="account-metric account-metric--balance">
+                <span class="account-metric__label">{{ locale.settings().texts.accountBalance }}</span>
+                <strong class="account-metric__value">
+                    <app-amounts-hidden
+                        [amount]="account().balance"
+                        [isHidden]="amountsHidden()"
+                    />
+                </strong>
+            </div>
+            <div class="account-metric">
+                <span class="account-metric__label">{{ locale.settings().texts.overdraftLimit }}</span>
+                <strong class="account-metric__value">
+                    <app-amounts-hidden
+                        [amount]="account().overdraftLimit"
+                        [isHidden]="amountsHidden()"
+                    />
+                </strong>
+            </div>
+            <div class="account-metric account-metric--available">
+                <span class="account-metric__label">{{ locale.settings().texts.availableBalance }}</span>
+                <strong class="account-metric__value">
+                    <app-amounts-hidden
+                        [amount]="availableBalance(account())"
+                        [isHidden]="amountsHidden()"
+                    />
+                </strong>
+            </div>
+        </div>
+    </header>
+
+    <section class="operations-section" [attr.aria-label]="locale.settings().texts.recentOperations">
+        <h3>{{ locale.settings().texts.recentOperations }}</h3>
+
+        @if (operations.isLoading()) {
+            <p class="operations-message" role="status">{{ locale.settings().texts.loading }}</p>
+        } @else if (operations.error()) {
+            <p class="operations-message operations-message--error" role="alert">
+                {{ locale.settings().texts.serverUnavailable }}
+            </p>
+        } @else if (operations.hasValue()) {
+            @if (displayedOperations().length === 0) {
+                <p class="operations-message">{{ locale.settings().texts.noOperations }}</p>
+            } @else {
+                <ul class="operations-list">
+                    @for (operation of displayedOperations(); track operation.id) {
+                        <li class="operation-row">
+                            <div class="operation-details">
+                                <span
+                                    class="operation-kind"
+                                    [class.operation-kind--credit]="isCredit(operation)"
+                                    [class.operation-kind--debit]="!isCredit(operation)"
+                                >
+                                    {{ operationLabel(operation.kind) }}
+                                </span>
+                                <time [attr.datetime]="operation.createdAt">
+                                    {{ operation.createdAt | date: 'medium' : undefined : locale.settings().locale }}
+                                </time>
+                            </div>
+                            <strong
+                                class="operation-amount"
+                                [class.operation-amount--credit]="isCredit(operation)"
+                                [class.operation-amount--debit]="!isCredit(operation)"
+                            >
+                                <app-amounts-hidden
+                                    [amount]="signedAmount(operation)"
+                                    [isHidden]="amountsHidden()"
+                                />
+                            </strong>
+                        </li>
+                    }
+                </ul>
+            }
+        }
+    </section>
+</article>

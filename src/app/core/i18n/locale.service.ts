@@ -39,6 +39,18 @@ interface LocaleTexts {
   displayedAccountCount: string;
   totalDisplayedBalance: string;
   noMatchingAccounts: string;
+  accountBalance: string;
+  recentOperations: string;
+  noOperations: string;
+  overdraftLimit: string;
+  availableBalance: string;
+  deposit: string;
+  withdrawal: string;
+  transferReceived: string;
+  transferSent: string;
+  closeOperations: string;
+  pageNotFound: string;
+  backHome: string;
 }
 
 interface LocaleSettings {
@@ -81,6 +93,18 @@ const localeSettings: Record<AppLanguage, LocaleSettings> = {
       displayedAccountCount: 'Comptes affichés',
       totalDisplayedBalance: 'Total des soldes affichés',
       noMatchingAccounts: 'Aucun compte ne correspond à « {query} ».',
+      accountBalance: 'Solde',
+      recentOperations: 'Dernières opérations',
+      noOperations: 'Aucune opération pour ce compte.',
+      overdraftLimit: 'Découvert autorisé',
+      availableBalance: 'Disponible',
+      deposit: 'Dépôt',
+      withdrawal: 'Retrait',
+      transferReceived: 'Virement reçu',
+      transferSent: 'Virement envoyé',
+      closeOperations: 'Fermer les opérations',
+      pageNotFound: 'Page introuvable',
+      backHome: 'Retour à l’accueil',
     },
   },
   en: {
@@ -113,6 +137,18 @@ const localeSettings: Record<AppLanguage, LocaleSettings> = {
       displayedAccountCount: 'Accounts displayed',
       totalDisplayedBalance: 'Total displayed balance',
       noMatchingAccounts: 'No accounts match “{query}”.',
+      accountBalance: 'Balance',
+      recentOperations: 'Recent transactions',
+      noOperations: 'No transactions for this account.',
+      overdraftLimit: 'Overdraft limit',
+      availableBalance: 'Available',
+      deposit: 'Deposit',
+      withdrawal: 'Withdrawal',
+      transferReceived: 'Incoming transfer',
+      transferSent: 'Outgoing transfer',
+      closeOperations: 'Close transactions',
+      pageNotFound: 'Page not found',
+      backHome: 'Back to home',
     },
   },
   ja: {
@@ -145,6 +181,18 @@ const localeSettings: Record<AppLanguage, LocaleSettings> = {
       displayedAccountCount: '表示口座数',
       totalDisplayedBalance: '表示口座の合計残高',
       noMatchingAccounts: '「{query}」に一致する口座はありません。',
+      accountBalance: '残高',
+      recentOperations: '最近の取引',
+      noOperations: 'この口座の取引はありません。',
+      overdraftLimit: '当座貸越限度額',
+      availableBalance: '利用可能額',
+      deposit: '入金',
+      withdrawal: '出金',
+      transferReceived: '受取振込',
+      transferSent: '送金',
+      closeOperations: '取引を閉じる',
+      pageNotFound: 'ページが見つかりません',
+      backHome: 'ホームに戻る',
     },
   },
 };

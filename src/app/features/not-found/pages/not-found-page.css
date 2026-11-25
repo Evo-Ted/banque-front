@@ -1,0 +1,51 @@
+:host {
+  display: block;
+}
+
+.not-found-page {
+  display: grid;
+  min-height: 60vh;
+  place-items: center;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.not-found-content {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+
+.not-found-code {
+  color: #7a8495;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.not-found-content h1 {
+  margin: 0;
+  color: #17243a;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.not-found-content a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  border-radius: 0.45rem;
+  color: #fff;
+  background: #0b295b;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.not-found-content a:hover {
+  background: #123a79;
+}
+
+.not-found-content a:focus-visible {
+  outline: 3px solid #f4c542;
+  outline-offset: 3px;
+}

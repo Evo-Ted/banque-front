@@ -1,16 +1,23 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLinkWithHref, RouterLinkActive } from '@angular/router';
 import { AppLanguage, LocaleService } from './core/i18n/locale.service';
+import { AmountsVisibilityService } from './core/services/amounts-visibility.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLinkWithHref, RouterLinkActive],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
 export class AppComponent {
   readonly locale = inject(LocaleService);
+  private readonly amountsVisibility = inject(AmountsVisibilityService);
+  readonly amountsHidden = this.amountsVisibility.hidden;
   readonly languageMenuOpen = signal(false);
+
+  toggleAmountsVisibility(): void {
+    this.amountsVisibility.toggle();
+  }
 
   toggleLanguageMenu(): void {
     this.languageMenuOpen.update((isOpen) => !isOpen);

@@ -1,6 +1,6 @@
 import { httpResource } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { Account, AccountPage } from "./models";
+import { Account, AccountPage, OperationPage } from "./models";
 
 export const apiBaseUrl = "/api"; // relayé vers l'API par le proxy
 
@@ -15,16 +15,16 @@ export class BankApi {
     }
 
     // List d'un compte bancaire
-    account(accountId: string) {
+    account(accountId: () => string) {
         return httpResource<Account>(() => ({
-            url: `${apiBaseUrl}/accounts/${accountId}`,
+            url: `${apiBaseUrl}/accounts/${accountId()}`,
         }));
     }
 
     // Liste des opérations d'un compte bancaire
-    operation(accountId: string) {
-        return httpResource<unknown>(() => ({
-            url: `${apiBaseUrl}/accounts/${accountId}/operations`,
+    operations(accountId: () => number) {
+        return httpResource<OperationPage>(() => ({
+            url: `${apiBaseUrl}/accounts/${accountId()}/operations`,
         }));
     }
 }

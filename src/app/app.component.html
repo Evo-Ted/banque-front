@@ -3,7 +3,30 @@
     <span class="brand-diamond" aria-hidden="true"></span>
     <span class="brand-name">{{ locale.settings().texts.brand }}</span>
   </div>
-  <span class="advisor-label">{{ locale.settings().texts.advisorSpace }}</span>
+  <nav class="app-nav" aria-label="Menu principal">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Tableau de bord</a>
+    <a routerLink="/accounts" routerLinkActive="active">Comptes</a>
+    <a routerLink="/customers" routerLinkActive="active">Clients</a>
+  </nav>
+  <div class="header-actions">
+    <span class="advisor-label">{{ locale.settings().texts.advisorSpace }}</span>
+    <button
+      type="button"
+      class="amount-visibility-toggle"
+      [attr.aria-label]="
+        amountsHidden()
+          ? locale.settings().texts.showAmounts
+          : locale.settings().texts.hideAmounts
+      "
+      (click)="toggleAmountsVisibility()"
+    >
+      {{
+        amountsHidden()
+          ? locale.settings().texts.showAmounts
+          : locale.settings().texts.hideAmounts
+      }}
+    </button>
+  </div>
 </header>
 
 <router-outlet />

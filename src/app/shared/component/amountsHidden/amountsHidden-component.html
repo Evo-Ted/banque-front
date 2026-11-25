@@ -1,0 +1,15 @@
+@if (isHidden()) {
+    <span [attr.aria-label]="locale.settings().texts.amountHidden">****** {{ locale.settings().currencyCode }}</span>
+    } @else {
+    {{
+        convertFromEuro(
+        amount(),
+        locale.settings().exchangeRateFromEur
+        )
+        | currency
+            : locale.settings().currencyCode
+            : 'symbol'
+            : locale.settings().currencyDigits
+            : locale.settings().locale
+    }}
+}

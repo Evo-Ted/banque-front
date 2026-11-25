@@ -1,22 +1,6 @@
 <main>
   <div class="accounts-page-heading">
     <h1>{{ locale.settings().texts.bankCounter }}</h1>
-    <button
-      type="button"
-      class="amount-visibility-toggle"
-      [attr.aria-label]="
-        amountsHidden()
-          ? locale.settings().texts.showAmounts
-          : locale.settings().texts.hideAmounts
-      "
-      (click)="toggleAmountsVisibility()"
-    >
-      {{
-        amountsHidden()
-          ? locale.settings().texts.showAmounts
-          : locale.settings().texts.hideAmounts
-      }}
-    </button>
   </div>
     <p>{{ locale.settings().texts.allBankAccounts }}</p>
   @if (locale.language() !== 'fr') {
@@ -44,17 +28,37 @@
           }}
         </p>
       } @else {
-      <section
-        class="accounts-grid"
-        [attr.aria-label]="locale.settings().texts.accountsTitle"
-      >
-        @for (account of displayedAccounts(); track account.id) {
-          <app-accounts-card
-            [account]="account"
-            [amountsHidden]="amountsHidden()"
-          />
-        }
-      </section>
+        <div
+          class="accounts-layout"
+          [class.accounts-layout--with-operations]="selectedAccount() !== null"
+        >
+          <section
+            class="accounts-grid"
+            [attr.aria-label]="locale.settings().texts.accountsTitle"
+          >
+            @for (account of displayedAccounts(); track account.id) {
+              <app-accounts-card
+                [account]="account"
+                [isSelected]="selectedAccountId() === account.id"
+                (accountSelected)="toggleAccountOperations($event)"
+              />
+            }
+          </section>
+          @if (selectedAccount(); as account) {
+            <aside
+              class="operations-panel"
+              [attr.aria-label]="locale.settings().texts.recentOperations"
+              (click)="selectedAccountId.set(null)"
+            >
+              <div class="operations-dialog" (click)="$event.stopPropagation()">
+                <app-accounts-operations
+                  [account]="account"
+                  (closeOperations)="selectedAccountId.set(null)"
+                />
+              </div>
+            </aside>
+          }
+        </div>
       }
     }
   }

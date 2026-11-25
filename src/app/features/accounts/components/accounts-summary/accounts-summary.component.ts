@@ -1,13 +1,12 @@
-import { Component, computed, inject, output, signal, input } from "@angular/core";
+import { Component, computed, inject, input } from "@angular/core";
 import { LocaleService } from "../../../../core/i18n/locale.service";
-import { CurrencyPipe } from '@angular/common';
 import { Account } from '../../../../core/api/models'
-import { convertFromEuro } from "../../../../shared/currency/currency.utils";
 import { totalBalance } from "../../../../core/utils/account.utils";
+import { AmountsHidden } from '../../../../shared/component/amountsHidden/amountsHidden-component';
 
 @Component({
   selector: 'app-accounts-summary',
-  imports: [CurrencyPipe],
+  imports: [AmountsHidden],
   templateUrl: './accounts-summary.component.html',
   styleUrl: './accounts-summary.component.css',
 })
@@ -15,7 +14,6 @@ import { totalBalance } from "../../../../core/utils/account.utils";
 export class AccountSummaryComponent {
     readonly locale = inject(LocaleService)
     readonly accounts = input<readonly Account[]>([]);
-    readonly convertFromEuro = convertFromEuro;
     readonly amountsHidden = input(false);
     
     readonly displayedAccountCount = computed(() =>

@@ -4,22 +4,9 @@
     <span aria-hidden="false">·</span>
     {{ locale.settings().texts.totalDisplayedBalance }}:
     <strong>
-        @if (amountsHidden()) {
-        <span [attr.aria-label]="locale.settings().texts.amountHidden">
-            ****** {{ locale.settings().currencyCode }}
-        </span>
-        } @else {
-        {{
-            convertFromEuro(
-            displayedTotal(),
-            locale.settings().exchangeRateFromEur
-            )
-            | currency
-                : locale.settings().currencyCode
-                : 'symbol'
-                : locale.settings().currencyDigits
-                : locale.settings().locale
-        }}
-        }
+        <app-amounts-hidden
+            [amount]="displayedTotal()"
+            [isHidden]="amountsHidden()"
+        />
     </strong>
 </p>
