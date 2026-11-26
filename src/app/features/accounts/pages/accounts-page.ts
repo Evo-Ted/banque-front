@@ -10,8 +10,6 @@ import { AccountSortComponent } from '../components/accounts-sort/accounts-sort.
 import { AccountSummaryComponent } from '../components/accounts-summary/accounts-summary.component';
 import { AccountCardComponent } from '../components/accounts-card/accounts-card.component';
 import { AmountsVisibilityService } from '../../../core/services/amounts-visibility.service';
-import { AccountOperationsComponent } from '../components/accounts-operations/accounts-operations.component';
-import { Account } from '../../../core/api/models';
 
 @Component({
   selector: 'app-accounts-page',

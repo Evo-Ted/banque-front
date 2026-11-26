@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  height: calc(100vh - 4.25rem);
+  height: calc(100dvh - 4.25rem);
+}
+
+main,
+img {
+  width: 100%;
+  height: 100%;
+}
+
+img {
+  display: block;
+  object-fit: fill;
+}
+
+@media (max-width: 520px) {
+  :host {
+    height: calc(100vh - 9.25rem);
+    height: calc(100dvh - 9.25rem);
+  }
+}
