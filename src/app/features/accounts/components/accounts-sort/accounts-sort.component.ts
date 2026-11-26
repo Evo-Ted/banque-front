@@ -1,4 +1,4 @@
-import { Component, inject, output, signal } from "@angular/core";
+import { Component, computed, inject, input, output } from "@angular/core";
 import { LocaleService } from "../../../../core/i18n/locale.service";
 import { AccountSortOption } from '../../../../core/utils/accounts-sort.utils';
 
@@ -10,8 +10,11 @@ import { AccountSortOption } from '../../../../core/utils/accounts-sort.utils';
 
 export class AccountSortComponent {
   readonly locale = inject(LocaleService);
-  readonly sortOption = signal<AccountSortOption>('holder');
+  readonly texts = computed(() => this.locale.settings().texts);
+  readonly sortOption = input<AccountSortOption>('holder');
+  readonly overdrawnOnly = input(false);
   readonly sortChange = output<AccountSortOption>();
+  readonly overdrawnOnlyChange = output<boolean>();
 
   updateSortOption(event: Event): void {
     const target = event.target;
@@ -19,8 +22,14 @@ export class AccountSortComponent {
       target instanceof HTMLSelectElement
       && (target.value === 'holder' || target.value === 'balance-desc' || target.value === 'balance-asc')
     ) {
-        this.sortOption.set(target.value);
         this.sortChange.emit(target.value);
+    }
+  }
+
+  updateOverdrawnOnly(event: Event): void {
+    const target = event.target;
+    if (target instanceof HTMLInputElement) {
+      this.overdrawnOnlyChange.emit(target.checked);
     }
   }
 }

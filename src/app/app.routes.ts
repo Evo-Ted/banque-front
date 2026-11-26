@@ -5,10 +5,12 @@ export const routes: Routes = [
     { path: "", component: DashboardPageComponent, pathMatch: "full" },
     { path: "accounts", loadComponent: () =>
         import("./features/accounts/pages/accounts-page").then((m) => m.AccountsPageComponent) },
-    //{ path: "accounts/:accountId", loadComponent: () => ... },
+    { path: "accounts/:accountId", loadComponent: () => 
+        import("./features/accounts/pages/accounts-id-page").then((m) => m.AccountPageIdComponent) },
     { path: "customers", loadComponent: () =>
         import("./features/customers/pages/customers-page").then((m) => m.CustomersPageComponent) },
-    //{ path: "customers/:customerId", loadComponent: () => … },
+    { path: "customers/:customerId", loadComponent: () => 
+        import("./features/customers/pages/customers-id-page").then((m) => m.AccountPageIdComponent) },
     { path: "**", loadComponent: () =>
         import("./features/not-found/pages/not-found-page").then((m) => m.NotFoundPageComponent) },
 ];

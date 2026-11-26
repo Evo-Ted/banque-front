@@ -1,9 +1,9 @@
 <label class="account-filter">
-    <p>{{ locale.settings().texts.search }}</p>
+    <p>{{ texts().search }}</p>
     <input
         type="text"
         [value]="searchTerm()"
-        [placeholder]="locale.settings().texts.accountHolderOrIban"
+        [placeholder]="texts().accountHolderOrIban"
         (input)="updateSearchTerm($event)"
     />
 </label>

@@ -1,8 +1,8 @@
 <p class="account-summary">
-    {{ locale.settings().texts.displayedAccountCount }}:
+    {{ texts().displayedAccountCount }}:
     <strong>{{ displayedAccountCount() }}</strong>
     <span aria-hidden="false">·</span>
-    {{ locale.settings().texts.totalDisplayedBalance }}:
+    {{ texts().totalDisplayedBalance }}:
     <strong>
         <app-amounts-hidden
             [amount]="displayedTotal()"

@@ -1,0 +1,41 @@
+.customer-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #e0e4eb;
+  border-radius: 0.7rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(23 36 58 / 5%);
+}
+
+.customer-card h2 {
+  overflow: hidden;
+  margin: 0 0 0.8rem;
+  color: #17243a;
+  font-size: 1rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.customer-card dl {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.customer-card dl div {
+  min-width: 0;
+}
+
+.customer-card dt {
+  margin-bottom: 0.2rem;
+  color: #7a8495;
+  font-size: 0.75rem;
+}
+
+.customer-card dd {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #5d6777;
+  font-size: 0.85rem;
+}

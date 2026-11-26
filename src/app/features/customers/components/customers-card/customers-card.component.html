@@ -1,0 +1,13 @@
+<article class="customer-card">
+    <h2>{{ customer().firstName }} {{ customer().lastName }}</h2>
+    <dl>
+    <div>
+        <dt>{{ texts().customerEmail }}</dt>
+        <dd>{{ customer().email }}</dd>
+    </div>
+    <div>
+        <dt>{{ texts().customerBirthDate }}</dt>
+        <dd>{{ customer().birthDate }}</dd>
+    </div>
+    </dl>
+</article>

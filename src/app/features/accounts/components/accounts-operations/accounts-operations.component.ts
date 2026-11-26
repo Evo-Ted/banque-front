@@ -11,12 +11,13 @@ import { IbanPipe } from '../../../../shared/pipes/format-iban.pipe';
 @Component ({
     selector: 'app-accounts-operations',
     imports: [DatePipe, AmountsHidden, IbanPipe],
-    templateUrl: './accounts-operations-component.html',
-    styleUrl: './accounts-operations-component.css',
+    templateUrl: './accounts-operations.component.html',
+    styleUrl: './accounts-operations.component.css',
 })
 
 export class AccountOperationsComponent {
     readonly locale = inject(LocaleService);
+    readonly texts = computed(() => this.locale.settings().texts);
     readonly amountsHidden = inject(AmountsVisibilityService).hidden;
     readonly account = input.required<Account>();
     readonly closeOperations = output<void>();
@@ -37,7 +38,7 @@ export class AccountOperationsComponent {
     });
 
     operationLabel(kind: OperationKind): string {
-        const texts = this.locale.settings().texts;
+        const texts = this.texts();
 
         switch (kind) {
             case 'Deposit':

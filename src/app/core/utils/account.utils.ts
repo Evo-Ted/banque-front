@@ -39,7 +39,7 @@ export function matchesSearch(account: Account, term: string): boolean {
 }
 
 // Une copie triée : le tableau reçu n'est jamais modifié.
-export function sortAccounts(accounts: Account[], sort: AccountSort): Account[] {
+export function sortAccounts(accounts: Account[], p0: string, locale: string, sort: AccountSort): Account[] {
   const copy = [...accounts];
   if (sort === 'balance') {
     return copy.sort((a, b) => b.balance - a.balance);

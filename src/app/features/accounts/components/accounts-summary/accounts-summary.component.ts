@@ -12,7 +12,8 @@ import { AmountsHidden } from '../../../../shared/component/amountsHidden/amount
 })
 
 export class AccountSummaryComponent {
-    readonly locale = inject(LocaleService)
+    readonly locale = inject(LocaleService);
+    readonly texts = computed(() => this.locale.settings().texts);
     readonly accounts = input<readonly Account[]>([]);
     readonly amountsHidden = input(false);
     

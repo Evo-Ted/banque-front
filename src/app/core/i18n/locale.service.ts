@@ -18,11 +18,22 @@ type CurrencyDigitsInfo = '1.2-2' | '1.0-0';
 interface LocaleTexts {
   brand: string;
   advisorSpace: string;
+  mainNavigation: string;
+  dashboardNav: string;
+  accountsNav: string;
+  customersNav: string;
   accountsTitle: string;
+  customersTitle: string;
   loading: string;
   search: string;
   serverUnavailable: string;
   noAccounts: string;
+  noCustomers: string;
+  customerNameOrEmail: string;
+  allCustomers: string;
+  noMatchingCustomers: string;
+  customerEmail: string;
+  customerBirthDate: string;
   overdrawn: string;
   chooseLanguage: string;
   exchangeRateNote: string;
@@ -30,6 +41,8 @@ interface LocaleTexts {
   allBankAccounts: string;
   bankCounter: string;
   sortBy: string;
+  overdrawnOnly: string;
+  noOverdrawnAccounts: string;
   accountHolder: string;
   balanceDescending: string;
   balanceAscending: string;
@@ -72,11 +85,22 @@ const localeSettings: Record<AppLanguage, LocaleSettings> = {
     texts: {
       brand: 'Banc',
       advisorSpace: 'Espace Conseiller',
+      mainNavigation: 'Menu principal',
+      dashboardNav: 'Tableau de bord',
+      accountsNav: 'Comptes',
+      customersNav: 'Clients',
       accountsTitle: 'Comptes bancaires',
+      customersTitle: 'Clients',
       loading: 'Chargement…',
       search: 'Rechercher',
       serverUnavailable: 'Le serveur de la banque ne répond pas.',
       noAccounts: 'Aucun compte bancaire.',
+      noCustomers: 'Aucun client.',
+      customerNameOrEmail: 'Nom ou adresse e-mail',
+      allCustomers: 'Tous les clients de la banque',
+      noMatchingCustomers: 'Aucun client ne correspond à « {query} ».',
+      customerEmail: 'Adresse e-mail',
+      customerBirthDate: 'Date de naissance',
       overdrawn: 'À découvert',
       chooseLanguage: 'Choisir la langue',
       exchangeRateNote: 'Taux indicatifs BCE au 20/11/2026.',
@@ -84,6 +108,8 @@ const localeSettings: Record<AppLanguage, LocaleSettings> = {
       allBankAccounts: 'Tous les comptes de la banque',
       bankCounter: 'Guichet',
       sortBy: 'Trier par',
+      overdrawnOnly: 'Afficher uniquement les comptes à découvert',
+      noOverdrawnAccounts: 'Aucun compte à découvert.',
       accountHolder: 'Titulaire',
       balanceDescending: 'Solde décroissant',
       balanceAscending: 'Solde croissant',
@@ -116,11 +142,22 @@ const localeSettings: Record<AppLanguage, LocaleSettings> = {
     texts: {
       brand: 'Bank',
       advisorSpace: 'Advisor Space',
+      mainNavigation: 'Main navigation',
+      dashboardNav: 'Dashboard',
+      accountsNav: 'Accounts',
+      customersNav: 'Customers',
       accountsTitle: 'Bank accounts',
+      customersTitle: 'Customers',
       loading: 'Loading…',
       search: 'Search',
       serverUnavailable: 'The bank server is not responding.',
       noAccounts: 'No bank accounts.',
+      noCustomers: 'No customers.',
+      customerNameOrEmail: 'Name or email address',
+      allCustomers: 'All the bank\'s customers',
+      noMatchingCustomers: 'No customers match “{query}”.',
+      customerEmail: 'Email address',
+      customerBirthDate: 'Date of birth',
       overdrawn: 'Overdrawn',
       chooseLanguage: 'Choose a language',
       exchangeRateNote: 'Indicative ECB rates as of Nov 20, 2026.',
@@ -128,6 +165,8 @@ const localeSettings: Record<AppLanguage, LocaleSettings> = {
       allBankAccounts: 'All the bank\'s accounts',
       bankCounter: 'Bank counter',
       sortBy: 'Sort by',
+      overdrawnOnly: 'Show overdrawn accounts only',
+      noOverdrawnAccounts: 'No overdrawn accounts.',
       accountHolder: 'Account holder',
       balanceDescending: 'Balance descending',
       balanceAscending: 'Balance ascending',
@@ -160,11 +199,22 @@ const localeSettings: Record<AppLanguage, LocaleSettings> = {
     texts: {
       brand: '銀行',
       advisorSpace: 'アドバイザー用スペース',
+      mainNavigation: 'メインメニュー',
+      dashboardNav: 'ダッシュボード',
+      accountsNav: '口座',
+      customersNav: '顧客',
       accountsTitle: '銀行口座',
+      customersTitle: '顧客',
       loading: '読み込み中…',
       search: '検索',
       serverUnavailable: '銀行サーバーに接続できません。',
       noAccounts: '口座がありません。',
+      noCustomers: '顧客がいません。',
+      customerNameOrEmail: '名前またはメールアドレス',
+      allCustomers: '銀行のすべての顧客',
+      noMatchingCustomers: '「{query}」に一致する顧客はいません。',
+      customerEmail: 'メールアドレス',
+      customerBirthDate: '生年月日',
       overdrawn: '当座貸越',
       chooseLanguage: '言語を選択',
       exchangeRateNote: '2026年11月20日時点のECB参考レート。',
@@ -172,6 +222,8 @@ const localeSettings: Record<AppLanguage, LocaleSettings> = {
       allBankAccounts: '銀行のすべての口座',
       bankCounter: '窓口',
       sortBy: '並べ替え',
+      overdrawnOnly: '当座貸越口座のみを表示',
+      noOverdrawnAccounts: '当座貸越口座はありません。',
       accountHolder: '口座名義人',
       balanceDescending: '残高の降順',
       balanceAscending: '上昇の均衡',

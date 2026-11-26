@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterOutlet, RouterLinkWithHref, RouterLinkActive } from '@angular/router';
 import { AppLanguage, LocaleService } from './core/i18n/locale.service';
 import { AmountsVisibilityService } from './core/services/amounts-visibility.service';
@@ -11,6 +11,7 @@ import { AmountsVisibilityService } from './core/services/amounts-visibility.ser
 })
 export class AppComponent {
   readonly locale = inject(LocaleService);
+  readonly texts = computed(() => this.locale.settings().texts);
   private readonly amountsVisibility = inject(AmountsVisibilityService);
   readonly amountsHidden = this.amountsVisibility.hidden;
   readonly languageMenuOpen = signal(false);

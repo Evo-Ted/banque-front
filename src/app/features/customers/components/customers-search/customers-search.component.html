@@ -1,0 +1,9 @@
+<label class="customer-search">
+    <span>{{ texts().search }}</span>
+    <input
+        type="search"
+        [placeholder]="texts().customerNameOrEmail"
+        [value]="searchTerm()"
+        (input)="updateSearchTerm($event)"
+    />
+</label>

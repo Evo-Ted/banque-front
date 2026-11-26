@@ -1,12 +1,20 @@
-<label class="account-filter">
-    <p>{{ locale.settings().texts.sortBy }}</p>
-    <select [value]="sortOption()" (change)="updateSortOption($event)">
-        <option value="holder">{{ locale.settings().texts.accountHolder }}</option>
+<div class="account-filter">
+    <label for="account-sort">{{ texts().sortBy }}</label>
+    <select id="account-sort" [value]="sortOption()" (change)="updateSortOption($event)">
+        <option value="holder">{{ texts().accountHolder }}</option>
         <option value="balance-desc">
-        {{ locale.settings().texts.balanceDescending }}
+        {{ texts().balanceDescending }}
         </option>
         <option value="balance-asc">
-        {{ locale.settings().texts.balanceAscending }}
+        {{ texts().balanceAscending }}
         </option>
     </select>
-</label>
+    <label class="overdrawn-filter">
+        <input
+            type="checkbox"
+            [checked]="overdrawnOnly()"
+            (change)="updateOverdrawnOnly($event)"
+        />
+        <span>{{ texts().overdrawnOnly }}</span>
+    </label>
+</div>

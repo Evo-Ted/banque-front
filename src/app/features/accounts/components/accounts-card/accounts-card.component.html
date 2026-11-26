@@ -1,12 +1,12 @@
 <article
     class="account-card"
     [class.account-card--overdrawn]="isOverdrawn(account())"
-    [class.account-card--selected]="isSelected()"
     role="button"
     tabindex="0"
-    [attr.aria-expanded]="isSelected()"
     (click)="selectAccount()"
     (keydown)="onCardKeydown($event)"
+    [routerLink]="['/accounts', account().id]"
+    routerLinkActive="active"
 >
     <h2>{{ getAccountHolderName(account()) }}</h2>
     <p class="account-iban">{{ account().iban | iban }}</p>
@@ -18,6 +18,6 @@
     </p>
 
     @if (isOverdrawn(account())) {
-        <p class="account-status">{{ locale.settings().texts.overdrawn }}</p>
+        <p class="account-status">{{ texts().overdrawn }}</p>
     }
 </article>

@@ -11,8 +11,8 @@
             <button
                 type="button"
                 class="operations-close"
-                [attr.aria-label]="locale.settings().texts.closeOperations"
-                [title]="locale.settings().texts.closeOperations"
+                [attr.aria-label]="texts().closeOperations"
+                [title]="texts().closeOperations"
                 (click)="closeOperations.emit()"
             >
                 <svg
@@ -29,7 +29,7 @@
         </div>
         <div class="account-summary-cards">
             <div class="account-metric account-metric--balance">
-                <span class="account-metric__label">{{ locale.settings().texts.accountBalance }}</span>
+                <span class="account-metric__label">{{ texts().accountBalance }}</span>
                 <strong class="account-metric__value">
                     <app-amounts-hidden
                         [amount]="account().balance"
@@ -38,7 +38,7 @@
                 </strong>
             </div>
             <div class="account-metric">
-                <span class="account-metric__label">{{ locale.settings().texts.overdraftLimit }}</span>
+                <span class="account-metric__label">{{ texts().overdraftLimit }}</span>
                 <strong class="account-metric__value">
                     <app-amounts-hidden
                         [amount]="account().overdraftLimit"
@@ -47,7 +47,7 @@
                 </strong>
             </div>
             <div class="account-metric account-metric--available">
-                <span class="account-metric__label">{{ locale.settings().texts.availableBalance }}</span>
+                <span class="account-metric__label">{{ texts().availableBalance }}</span>
                 <strong class="account-metric__value">
                     <app-amounts-hidden
                         [amount]="availableBalance(account())"
@@ -58,18 +58,18 @@
         </div>
     </header>
 
-    <section class="operations-section" [attr.aria-label]="locale.settings().texts.recentOperations">
-        <h3>{{ locale.settings().texts.recentOperations }}</h3>
+    <section class="operations-section" [attr.aria-label]="texts().recentOperations">
+        <h3>{{ texts().recentOperations }}</h3>
 
         @if (operations.isLoading()) {
-            <p class="operations-message" role="status">{{ locale.settings().texts.loading }}</p>
+            <p class="operations-message" role="status">{{ texts().loading }}</p>
         } @else if (operations.error()) {
             <p class="operations-message operations-message--error" role="alert">
-                {{ locale.settings().texts.serverUnavailable }}
+                {{ texts().serverUnavailable }}
             </p>
         } @else if (operations.hasValue()) {
             @if (displayedOperations().length === 0) {
-                <p class="operations-message">{{ locale.settings().texts.noOperations }}</p>
+                <p class="operations-message">{{ texts().noOperations }}</p>
             } @else {
                 <ul class="operations-list">
                     @for (operation of displayedOperations(); track operation.id) {

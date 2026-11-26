@@ -1,3 +1,40 @@
 <main>
-    <h1>Hey</h1>
+  <div class="customers-page-heading">
+    <h1>{{ texts().customersTitle }}</h1>
+  </div>
+  <p class="page-description">{{ texts().allCustomers }}</p>
+
+  @if (customers.isLoading()) {
+    <p role="status">{{ texts().loading }}</p>
+  } @else if (customers.error()) {
+    <p role="alert">{{ texts().serverUnavailable }}</p>
+  } @else if (customers.hasValue()) {
+    @if (customers.value().length === 0) {
+      <p>{{ texts().noCustomers }}</p>
+    } @else {
+      <app-customers-search/>
+
+      @if (displayedCustomers().length === 0) {
+        <p role="status">
+          {{
+            texts().noMatchingCustomers.replace(
+              '{query}',
+              searchTerm().trim()
+            )
+          }}
+        </p>
+      } @else {
+        <section
+          class="customers-grid"
+          [attr.aria-label]="texts().customersTitle"
+        >
+          @for (customer of displayedCustomers(); track customer.id) {
+            <app-customers-card
+                [customer]="customer"
+            />
+          }
+        </section>
+      }
+    }
+  }
 </main>

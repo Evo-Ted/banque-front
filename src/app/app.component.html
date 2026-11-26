@@ -1,29 +1,29 @@
 <header class="site-header">
   <div class="brand">
     <span class="brand-diamond" aria-hidden="true"></span>
-    <span class="brand-name">{{ locale.settings().texts.brand }}</span>
+    <span class="brand-name">{{ texts().brand }}</span>
   </div>
-  <nav class="app-nav" aria-label="Menu principal">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Tableau de bord</a>
-    <a routerLink="/accounts" routerLinkActive="active">Comptes</a>
-    <a routerLink="/customers" routerLinkActive="active">Clients</a>
+  <nav class="app-nav" [attr.aria-label]="texts().mainNavigation">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ texts().dashboardNav }}</a>
+    <a routerLink="/accounts" routerLinkActive="active">{{ texts().accountsNav }}</a>
+    <a routerLink="/customers" routerLinkActive="active">{{ texts().customersNav }}</a>
   </nav>
   <div class="header-actions">
-    <span class="advisor-label">{{ locale.settings().texts.advisorSpace }}</span>
+    <span class="advisor-label">{{ texts().advisorSpace }}</span>
     <button
       type="button"
       class="amount-visibility-toggle"
       [attr.aria-label]="
         amountsHidden()
-          ? locale.settings().texts.showAmounts
-          : locale.settings().texts.hideAmounts
+          ? texts().showAmounts
+          : texts().hideAmounts
       "
       (click)="toggleAmountsVisibility()"
     >
       {{
         amountsHidden()
-          ? locale.settings().texts.showAmounts
-          : locale.settings().texts.hideAmounts
+          ? texts().showAmounts
+          : texts().hideAmounts
       }}
     </button>
   </div>
@@ -36,7 +36,7 @@
     <div
       class="language-menu"
       role="group"
-      [attr.aria-label]="locale.settings().texts.chooseLanguage"
+      [attr.aria-label]="texts().chooseLanguage"
     >
       <button
         type="button"
@@ -68,7 +68,7 @@
   <button
     type="button"
     class="language-toggle"
-    [attr.aria-label]="locale.settings().texts.chooseLanguage"
+    [attr.aria-label]="texts().chooseLanguage"
     [attr.aria-expanded]="languageMenuOpen()"
     (click)="toggleLanguageMenu()"
   >

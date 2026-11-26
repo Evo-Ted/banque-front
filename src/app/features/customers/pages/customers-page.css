@@ -1,0 +1,55 @@
+:host {
+  display: block;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem);
+}
+
+main {
+  max-width: 90rem;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0;
+  color: #17243a;
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.customers-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0;
+}
+
+.page-description {
+  margin: 0.25rem 0 1.25rem;
+  color: #5d6777;
+  font-size: 0.95rem;
+}
+
+.customers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+@media (max-width: 1150px) {
+  .customers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .customers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .customers-grid {
+    grid-template-columns: 1fr;
+  }
+}
